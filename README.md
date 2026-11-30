@@ -2,19 +2,11 @@
 
 Customer demo for a Benin City ride. The trip logic is Ada, compiled to WebAssembly. The page only draws the map and reads the button. One file, no server, no account, no payment.
 
+**Live demo:** https://robertboettchersf.github.io/Logistic-Manager/
+
 ## Open the demo
 
-**Visitor page, only after an admin enables Pages and the workflow has deployed `main`:**
-
-https://robertboettchersf.github.io/Logistic-Manager/
-
-That URL is not live yet. Pages is off on this repository. The workflow's `GITHUB_TOKEN` has `pages: write` and `id-token: write`, which is enough to upload and deploy a site that already exists. It is not enough to turn Pages on. `actions/configure-pages` documents that `enablement: true` needs a token other than `GITHUB_TOKEN` (a GitHub App needs `administration: write` as well as `pages: write`). This workflow does not do that, and it does not change repository settings.
-
-An admin has to open **Settings → Pages** and set the source to **GitHub Actions** before `.github/workflows/pages.yml` can deploy. Until then, open the built file directly:
-
-`docs/index.html`
-
-Double-click it, or host that one file anywhere static. It does not need a network. Map tiles are not requested. The drawing is a schematic of the demo roads, so the page still shows the trip when pictures cannot load.
+Open the live page above and press **Run sample trip**. The same page is `docs/index.html` in this repository: double-click it, or host that one file anywhere static. It does not need a network. Map tiles are not requested. The drawing is a schematic of the demo roads, so the page still shows the trip when pictures cannot load.
 
 ### What the one button does
 
@@ -53,8 +45,6 @@ Artifact: `docs/index.html` (the WebAssembly module is inside that file).
 ## Pages
 
 Do not point GitHub Pages at the repository root. That would publish `server/server.js` and the two-phone prototype. The workflow uploads `docs/` and nothing else: `index.html` and `.nojekyll`. It checks that those are the only two files and that the page contains no `server.js`, `api/report`, or `openstreetmap`.
-
-The workflow does not enable Pages by itself. See the note under "Open the demo".
 
 ## Do not deploy the local relay
 
